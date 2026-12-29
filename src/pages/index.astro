@@ -13,6 +13,7 @@ import kitchenImg from "../images/kitchen.png";
 import officeImg from "../images/office.png";
 import solarImg from "../images/solar.png";
 import windowImg from "../images/window.png";
+import { BRAND } from "../data/brand";
 
 const heroImages = [
   { src: teamImg, alt: "Unser professionelles Team" },
@@ -21,15 +22,6 @@ const heroImages = [
   { src: solarImg, alt: "Schonende PV-Reinigung" },
   { src: windowImg, alt: "Streifenfreie Fensterreinigung" },
 ];
-
-const BRAND = {
-  name: "EMSIG Gebäudedienste GmbH",
-  tagline: "Schleswig-Holsteins gründlicher Reinigungsservice",
-  phone: "+49 4621 930245",
-  email: "info@emsig-gd.de",
-  area: "Schleswig-Holstein",
-  address: "Husumer Baum 36, 24837 Schleswig",
-};
 
 const title = `${BRAND.name} – ${BRAND.tagline}`;
 const description = `${BRAND.name}: Unterhalts-, Büro-, Glas-, PV- & Baureinigung in ${BRAND.area}. Schnelle Terminvergabe, versichert & zuverlässig.`;
@@ -41,14 +33,14 @@ const jsonLd = {
   image: ["/logo.svg"],
   address: {
     "@type": "PostalAddress",
-    streetAddress: BRAND.address,
-    addressLocality: "Schleswig",
+    streetAddress: BRAND.addressStreet,
+    addressLocality: BRAND.addressLocality,
     addressRegion: "SH",
-    postalCode: "24837",
+    postalCode: BRAND.postalCode,
     addressCountry: "DE",
   },
   url: "https://emsig-gd.de/",
-  telephone: BRAND.phone,
+  telephone: BRAND.kontakt.phone,
   areaServed: [
     "Kiel",
     "Lübeck",
@@ -164,10 +156,10 @@ const faqs = [
                 <ArrowRight class="h-5 w-5" />
               </button>
             </a>
-            <a href={`tel:${BRAND.phone.replace(/\s/g,"")}`}>
+            <a href={`tel:${BRAND.kontakt.phone.replace(/\s/g,"")}`}>
               <button class="h-14 px-6 rounded-lg border border-gray-300 hover:bg-gray-50 text-text-main-light text-base font-medium transition-all flex items-center justify-center gap-2 whitespace-nowrap">
                 <Phone class="h-5 w-5" />
-                <span>{BRAND.phone}</span>
+                <span>{BRAND.kontakt.phone}</span>
               </button>
             </a>
           </div>
@@ -438,7 +430,7 @@ const faqs = [
               </div>
               <div>
                 <p class="text-sm text-text-sub-light font-medium">Telefon</p>
-                <a href={`tel:${BRAND.phone.replace(/\s/g,"")}`} class="text-lg font-bold text-text-main-light hover:text-primary">{BRAND.phone}</a>
+                <a href={`tel:${BRAND.kontakt.phone.replace(/\s/g,"")}`} class="text-lg font-bold text-text-main-light hover:text-primary">{BRAND.kontakt.phone}</a>
               </div>
             </div>
             <div class="flex items-center gap-4">
@@ -447,7 +439,7 @@ const faqs = [
               </div>
               <div>
                 <p class="text-sm text-text-sub-light font-medium">E-Mail</p>
-                <a href={`mailto:${BRAND.email}`} class="text-lg font-bold text-text-main-light hover:text-primary">{BRAND.email}</a>
+                <a href={`mailto:${BRAND.kontakt.email}`} class="text-lg font-bold text-text-main-light hover:text-primary">{BRAND.kontakt.email}</a>
               </div>
             </div>
             <div class="flex items-center gap-4">
@@ -456,7 +448,9 @@ const faqs = [
               </div>
               <div>
                 <p class="text-sm text-text-sub-light font-medium">Adresse</p>
-                <p class="text-lg font-bold text-text-main-light">{BRAND.address}</p>
+                <a href={BRAND.addressUrl} target="_blank" rel="noopener noreferrer" class="text-lg font-bold text-text-main-light hover:text-primary">
+                  {BRAND.address}
+                </a>
               </div>
             </div>
           </div>
@@ -531,7 +525,7 @@ const faqs = [
                 Jetzt Angebot sichern
               </button>
             </a>
-            <a href={`tel:${BRAND.phone.replace(/\s/g,"")}`} class="flex items-center justify-center px-8 h-12 rounded-lg bg-transparent border-2 border-white text-white font-bold hover:bg-white/10 transition-colors">
+            <a href={`tel:${BRAND.kontakt.phone.replace(/\s/g,"")}`} class="flex items-center justify-center px-8 h-12 rounded-lg bg-transparent border-2 border-white text-white font-bold hover:bg-white/10 transition-colors">
               <Phone class="h-5 w-5 mr-2" />
               Jetzt anrufen
             </a>

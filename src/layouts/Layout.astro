@@ -2,6 +2,7 @@
 import { Phone, Mail, Menu, X, MessageCircle } from '@lucide/astro';
 import "../styles/global.css";
 import Logo from "../images/logo.svg";
+import { BRAND } from "../data/brand";
 
 interface Props {
   title: string;
@@ -11,16 +12,6 @@ interface Props {
 
 const { title, description, jsonLd } = Astro.props;
 
-const BRAND = {
-  name: "EMSIG Gebäudedienste GmbH",
-  tagline: "Schleswig-Holsteins gründlicher Reinigungsservice",
-  phone: "+49 4621 930245",
-  email: "info@emsig-gd.de",
-  area: "Schleswig-Holstein",
-  address: "Husumer Baum 36, 24837 Schleswig",
-  legal: { impressum: "/impressum", datenschutz: "/datenschutz" },
-  jobs: "/stellenangebote",
-};
 ---
 
 <html lang="de">
@@ -99,13 +90,13 @@ const BRAND = {
           </button>
         </a>
         <div class="mt-8 pt-6 border-t border-gray-200">
-          <a href={`tel:${BRAND.phone.replace(/\s/g,"")}`} class="flex items-center gap-3 py-2 text-text-sub-light hover:text-primary transition-colors">
+          <a href={`tel:${BRAND.kontakt.phone.replace(/\s/g,"")}`} class="flex items-center gap-3 py-2 text-text-sub-light hover:text-primary transition-colors">
             <Phone class="h-5 w-5" />
-            <span class="text-sm">{BRAND.phone}</span>
+            <span class="text-sm">{BRAND.kontakt.phone}</span>
           </a>
-          <a href={`mailto:${BRAND.email}`} class="flex items-center gap-3 py-2 text-text-sub-light hover:text-primary transition-colors">
+          <a href={`mailto:${BRAND.kontakt.email}`} class="flex items-center gap-3 py-2 text-text-sub-light hover:text-primary transition-colors">
             <Mail class="h-5 w-5" />
-            <span class="text-sm">{BRAND.email}</span>
+            <span class="text-sm">{BRAND.kontakt.email}</span>
           </a>
         </div>
       </div>
@@ -161,10 +152,10 @@ const BRAND = {
             </a>
             <p class="text-text-sub-light text-sm">Sauberkeit, auf die Sie sich verlassen können – in {BRAND.area} und Umgebung.</p>
             <div class="flex gap-4 mt-2">
-              <a class="text-text-sub-light hover:text-primary transition-colors" href={`mailto:${BRAND.email}`}>
+              <a class="text-text-sub-light hover:text-primary transition-colors" href={`mailto:${BRAND.kontakt.email}`}>
                 <Mail class="h-5 w-5" />
               </a>
-              <a class="text-text-sub-light hover:text-primary transition-colors" href={`tel:${BRAND.phone.replace(/\s/g,"")}`}>
+              <a class="text-text-sub-light hover:text-primary transition-colors" href={`tel:${BRAND.kontakt.phone.replace(/\s/g,"")}`}>
                 <Phone class="h-5 w-5" />
               </a>
             </div>
@@ -201,13 +192,17 @@ const BRAND = {
             <div class="flex flex-col gap-3 text-sm text-text-sub-light">
               <div class="flex items-center gap-2">
                 <Phone class="h-4 w-4" />
-                <a class="hover:text-primary transition-colors" href={`tel:${BRAND.phone.replace(/\s/g,"")}`}>{BRAND.phone}</a>
+                <a class="hover:text-primary transition-colors" href={`tel:${BRAND.kontakt.phone.replace(/\s/g,"")}`}>{BRAND.kontakt.phone}</a>
               </div>
               <div class="flex items-center gap-2">
                 <Mail class="h-4 w-4" />
-                <a class="hover:text-primary transition-colors" href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+                <a class="hover:text-primary transition-colors" href={`mailto:${BRAND.kontakt.email}`}>{BRAND.kontakt.email}</a>
               </div>
-              <p class="text-xs mt-2">{BRAND.address}</p>
+              <p class="text-xs mt-2">
+                <a class="hover:text-primary transition-colors" href={BRAND.addressUrl} target="_blank" rel="noopener noreferrer">
+                  {BRAND.address}
+                </a>
+              </p>
             </div>
           </div>
         </div>

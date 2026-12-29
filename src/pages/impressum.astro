@@ -1,12 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { BRAND } from "../data/brand";
 
-const BRAND = {
-  name: "EMSIG Gebäudedienste",
-};
-
-const title = `Impressum – ${BRAND.name}`;
-const description = `Impressum und rechtliche Hinweise von ${BRAND.name}`;
+const title = `Impressum – EMSIG Gebäudedienste`;
+const description = `Impressum und rechtliche Hinweise von EMSIG Gebäudedienste`;
 ---
 
 <Layout title={title} description={description} showHomeNav={true}>
@@ -27,17 +24,25 @@ const description = `Impressum und rechtliche Hinweise von ${BRAND.name}`;
             
             <div>
               <h3 class="text-xl font-semibold mb-2">Anschrift</h3>
-              <p class="text-lg">Husumer Baum 36<br>24837 Schleswig</p>
+              <p class="text-lg">
+                <a href={BRAND.addressUrl} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">
+                  {BRAND.addressStreet}<br>{BRAND.postalCode} {BRAND.addressLocality}
+                </a>
+              </p>
             </div>
             
             <div>
               <h3 class="text-xl font-semibold mb-2">Geschäftsführer</h3>
-              <p class="text-lg">Peter Lapzien<br>Husumer Baum 36<br>24837 Schleswig<br>E-Mail: info@emsig-gd.de</p>
+              <p class="text-lg">{BRAND.geschaeftsfuehrer}<br>
+                <a href={BRAND.addressUrl} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">
+                  {BRAND.addressStreet}<br>{BRAND.postalCode} {BRAND.addressLocality}
+                </a><br>E-Mail: {BRAND.kontakt.email}
+              </p>
             </div>
             
             <div>
               <h3 class="text-xl font-semibold mb-2">Kontakt</h3>
-              <p class="text-lg">E-Mail: info@emsig-gd.de</p>
+              <p class="text-lg">E-Mail: {BRAND.kontakt.email}</p>
             </div>
             
             <div>

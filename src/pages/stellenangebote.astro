@@ -1,15 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { Briefcase, Mail, Phone, CircleCheck, Clock, Shield, ArrowRight, MessageCircle, Smartphone } from "@lucide/astro";
+import { BRAND } from "../data/brand";
 
-const BRAND = {
-  name: "EMSIG Gebäudedienste GmbH",
-  email: "info@emsig-gd.de",
-  phone: "+49 4621 930245",
-  mobile: "+49 157 30676432",
-};
-
-const mobileDigits = BRAND.mobile.replace(/\D/g, "");
+const mobileDigits = BRAND.kontakt.mobile.replace(/\D/g, "");
 const whatsappHref = `https://wa.me/${mobileDigits}`;
 const mobileTelHref = `tel:+${mobileDigits}`;
 
@@ -98,25 +92,25 @@ const openings = [
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl">
               <a
-                href={`mailto:${BRAND.email}?subject=Bewerbung%20${encodeURIComponent(BRAND.name)}`}
+                href={`mailto:${BRAND.kontakt.email}?subject=Bewerbung%20${encodeURIComponent(BRAND.name)}`}
                 class="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-primary font-bold hover:bg-gray-100 transition-colors"
               >
                 <Mail class="h-5 w-5" />
                 Bewirb dich per E-Mail
               </a>
               <a
-                href={`tel:${BRAND.phone.replace(/\s/g, "")}`}
+                href={`tel:${BRAND.kontakt.phone.replace(/\s/g, "")}`}
                 class="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white px-6 py-3 font-bold text-white hover:bg-white/10 transition-colors"
               >
                 <Phone class="h-5 w-5" />
-                {BRAND.phone}
+                {BRAND.kontakt.phone}
               </a>
               <a
                 href={mobileTelHref}
                 class="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white px-6 py-3 font-bold text-white hover:bg-white/10 transition-colors"
               >
                 <Smartphone class="h-5 w-5" />
-                Mobil {BRAND.mobile}
+                Mobil {BRAND.kontakt.mobile}
               </a>
               <a
                 href={whatsappHref}
@@ -128,7 +122,7 @@ const openings = [
                   <MessageCircle class="h-5 w-5 shrink-0" />
                   WhatsApp
                 </span>
-                <span class="text-sm font-semibold opacity-95">{BRAND.mobile}</span>
+                <span class="text-sm font-semibold opacity-95">{BRAND.kontakt.mobile}</span>
               </a>
             </div>
           </div>

@@ -1,9 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-
-const BRAND = {
-  name: "EMSIG Gebäudedienste",
-};
+import { BRAND } from "../data/brand";
 
 const title = `Datenschutz – ${BRAND.name}`;
 const description = `Datenschutz und rechtliche Hinweise von ${BRAND.name}`;
@@ -34,16 +31,19 @@ const description = `Datenschutz und rechtliche Hinweise von ${BRAND.name}`;
           </p>
           <div class="my-4 text-lg opacity-80 pl-4 border-l-2 border-primary">
             <p class="font-semibold">EMSIG Gebäudedienste GmbH</p>
-            <p>Husumer Baum 36</p>
-            <p>24837 Schleswig</p>
-            <p class="mt-2">Geschäftsführer: Peter Lapzien</p>
+            <p>
+              <a href={BRAND.addressUrl} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">
+                {BRAND.addressStreet}<br>{BRAND.postalCode} {BRAND.addressLocality}
+              </a>
+            </p>
+            <p class="mt-2">Geschäftsführer: {BRAND.geschaeftsfuehrer}</p>
           </div>
           <p class="my-4 text-lg opacity-80">
             Bei Fragen zum Datenschutz können Sie sich jederzeit an uns wenden:
           </p>
           <div class="my-4 text-lg opacity-80 pl-4 border-l-2 border-primary">
-            <p><strong>E-Mail:</strong> <a href="mailto:info@emsig-gd.de" class="text-primary hover:underline">info@emsig-gd.de</a></p>
-            <p><strong>Ansprechpartner:</strong> Peter Lapzien</p>
+            <p><strong>E-Mail:</strong> <a href={`mailto:${BRAND.kontakt.email}`} class="text-primary hover:underline">{BRAND.kontakt.email}</a></p>
+            <p><strong>Ansprechpartner:</strong> {BRAND.geschaeftsfuehrer}</p>
           </div>
 
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-8 mb-4">2. Erhebung und Speicherung personenbezogener Daten sowie Art und Zweck von deren Verwendung</h2>
@@ -175,7 +175,7 @@ const description = `Datenschutz und rechtliche Hinweise von ${BRAND.name}`;
           </p>
           <p class="my-4 text-lg opacity-80">
             Möchten Sie von Ihrem Widerrufs- oder Widerspruchsrecht Gebrauch machen, genügt eine E-Mail an 
-            <a href="mailto:info@emsig-gd.de" class="text-primary hover:underline">info@emsig-gd.de</a>.
+            <a href={`mailto:${BRAND.kontakt.email}`} class="text-primary hover:underline">{BRAND.kontakt.email}</a>.
           </p>
 
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-8 mb-4">6. Datensicherheit</h2>
@@ -217,11 +217,14 @@ const description = `Datenschutz und rechtliche Hinweise von ${BRAND.name}`;
             Bei Fragen zum Datenschutz, zur Ausübung Ihrer Rechte oder bei Beschwerden können Sie sich jederzeit an uns wenden:
           </p>
           <div class="my-4 text-lg opacity-80 pl-4 border-l-2 border-primary">
-            <p><strong>E-Mail:</strong> <a href="mailto:info@emsig-gd.de" class="text-primary hover:underline">info@emsig-gd.de</a></p>
-            <p><strong>Ansprechpartner:</strong> Peter Lapzien</p>
+            <p><strong>E-Mail:</strong> <a href={`mailto:${BRAND.kontakt.email}`} class="text-primary hover:underline">{BRAND.kontakt.email}</a></p>
+            <p><strong>Ansprechpartner:</strong> {BRAND.geschaeftsfuehrer}</p>
             <p><strong>emsig gebäudedienste gmbh</strong></p>
-            <p>Husumer Baum 36</p>
-            <p>24837 Schleswig</p>
+            <p>
+              <a href={BRAND.addressUrl} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">
+                {BRAND.addressStreet}<br>{BRAND.postalCode} {BRAND.addressLocality}
+              </a>
+            </p>
           </div>
         </div>
 
