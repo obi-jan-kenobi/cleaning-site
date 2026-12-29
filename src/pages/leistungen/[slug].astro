@@ -24,6 +24,7 @@ import windowImg from "../../images/window.png";
 import solarImg from "../../images/solar.png";
 import teamImg from "../../images/team.png";
 import mapImg from "../../images/map.png";
+import { BRAND } from "../../data/brand";
 
 const imageByKey: Record<ServiceImageKey, typeof officeImg> = {
   construction: constructionImg,
@@ -46,13 +47,6 @@ export function getStaticPaths() {
 const { entry } = Astro.props;
 const heroImage = imageByKey[entry.imageKey];
 
-const BRAND = {
-  name: "EMSIG Gebäudedienste GmbH",
-  phone: "+49 4621 930245",
-  email: "info@emsig-gd.de",
-  address: "Husumer Baum 36, 24837 Schleswig",
-};
-
 const contactHref = `/#contact`;
 
 const jsonLd = {
@@ -64,13 +58,13 @@ const jsonLd = {
     name: BRAND.name,
     address: {
       "@type": "PostalAddress",
-      streetAddress: BRAND.address,
-      addressLocality: "Schleswig",
+      streetAddress: BRAND.addressStreet,
+      addressLocality: BRAND.addressLocality,
       addressRegion: "SH",
-      postalCode: "24837",
+      postalCode: BRAND.postalCode,
       addressCountry: "DE",
     },
-    telephone: BRAND.phone,
+    telephone: BRAND.kontakt.phone,
     areaServed: entry.areas.map((a) => ({ "@type": "City", name: a.split("–")[0].trim() })),
   },
   areaServed: { "@type": "AdministrativeArea", name: BRAND_AREA },
@@ -104,11 +98,11 @@ const jsonLd = {
               <ArrowRight class="h-5 w-5" />
             </a>
             <a
-              href={`tel:${BRAND.phone.replace(/\s/g, "")}`}
+              href={`tel:${BRAND.kontakt.phone.replace(/\s/g, "")}`}
               class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-6 py-3.5 font-medium text-text-main-light hover:bg-gray-50 transition-colors"
             >
               <Phone class="h-5 w-5" />
-              {BRAND.phone}
+              {BRAND.kontakt.phone}
             </a>
           </div>
         </div>
@@ -218,20 +212,20 @@ const jsonLd = {
             <div class="rounded-2xl border border-gray-200 bg-white p-6 text-sm text-text-sub-light">
               <p class="font-semibold text-text-main-light mb-3">Kontakt</p>
               <a
-                href={`tel:${BRAND.phone.replace(/\s/g, "")}`}
+                href={`tel:${BRAND.kontakt.phone.replace(/\s/g, "")}`}
                 class="flex items-center gap-2 hover:text-primary mb-2"
               >
                 <Phone class="h-4 w-4" />
-                {BRAND.phone}
+                {BRAND.kontakt.phone}
               </a>
-              <a href={`mailto:${BRAND.email}`} class="flex items-center gap-2 hover:text-primary mb-4">
+              <a href={`mailto:${BRAND.kontakt.email}`} class="flex items-center gap-2 hover:text-primary mb-4">
                 <Mail class="h-4 w-4" />
-                {BRAND.email}
+                {BRAND.kontakt.email}
               </a>
-              <p class="flex items-start gap-2">
+              <a href={BRAND.addressUrl} target="_blank" rel="noopener noreferrer" class="flex items-start gap-2 hover:text-primary">
                 <MapPin class="h-4 w-4 shrink-0 mt-0.5" />
                 {BRAND.address}
-              </p>
+              </a>
             </div>
 
             <p>
